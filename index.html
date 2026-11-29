@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7b294b">
+  <meta name="description" content="Explore blouse designs from Pooja Boutique Work Designers.">
+  <title>Pooja Boutique Work Designers</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">PB</span><span><strong>Pooja Boutique</strong><small>WORK DESIGNERS</small></span></a>
+    <nav><a href="#catalog">Designs</a><a href="#about">About</a><button id="adminOpen" class="outline-btn">Admin</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THREADS • CRAFT • ELEGANCE</p>
+        <h1>Blouse designs<br><em>made beautiful.</em></h1>
+        <p class="hero-text">Explore blouse designs, discover the details, and view prices — all in one place.</p>
+        <a class="primary-btn" href="#catalog">Explore designs <span>→</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"></div>
+        <div class="hero-note"><span>✦</span> Thoughtfully designed<br>for every occasion</div>
+      </div>
+    </section>
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Browse our designs</h2></div><span id="designCount" class="count-pill">0 designs</span></div>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search designs..."></label>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+        <select id="sortFilter" aria-label="Sort designs"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest first</option></select>
+      </div>
+      <div id="designGrid" class="design-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>No designs found. Please check back soon.</p>
+    </section>
+    <section class="about" id="about"><div class="about-symbol">✦</div><div><p class="eyebrow">POOJA BOUTIQUE WORK DESIGNERS</p><h2>Every detail tells a story.</h2><p>Browse our design collection and find inspiration for your next blouse.</p></div></section>
+  </main>
+  <footer><span>© <span id="year"></span> Pooja Boutique Work Designers</span><span>Designed with care ✦</span></footer>
+
+  <dialog id="adminDialog" class="modal">
+    <form method="dialog" class="modal-head"><div><p class="eyebrow">PRIVATE AREA</p><h2>Admin dashboard</h2></div><button class="close-btn" aria-label="Close">×</button></form>
+    <div id="loginPanel">
+      <p class="muted">Sign in with the administrator account you create in Firebase Authentication.</p>
+      <label>Email<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+      <label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password"></label>
+      <button id="loginBtn" class="primary-btn full">Sign in</button>
+      <p id="loginMessage" class="message"></p>
+    </div>
+    <div id="dashboard" hidden>
+      <div class="dash-top"><p class="muted">Signed in as <strong id="adminIdentity"></strong></p><button id="logoutBtn" class="outline-btn">Sign out</button></div>
+      <form id="designForm" class="design-form">
+        <input id="editId" type="hidden">
+        <h3 id="formTitle">Add a design</h3>
+        <label>Design name<input id="designName" required maxlength="70" placeholder="e.g. Floral Maggam Work"></label>
+        <div class="two-col"><label>Category<input id="designCategory" required maxlength="40" placeholder="e.g. Bridal"></label><label>Price (₹)<input id="designPrice" type="number" required min="0" step="1" placeholder="2500"></label></div>
+        <label>Description<textarea id="designDescription" rows="2" maxlength="300" placeholder="Short design details"></textarea></label>
+        <label>Design photo<input id="designImage" type="file" accept="image/*"></label>
+        <p class="hint">Use a clear JPG, PNG or WebP image. Maximum 5 MB.</p>
+        <div class="form-actions"><button type="submit" class="primary-btn" id="saveBtn">Save design</button><button type="button" class="outline-btn" id="cancelEdit" hidden>Cancel edit</button></div>
+        <p id="formMessage" class="message"></p>
+      </form>
+      <h3 class="manage-title">Manage designs</h3>
+      <div id="adminDesignList" class="admin-list"></div>
+    </div>
+  </dialog>
+  <dialog id="detailDialog" class="modal detail-modal"><button id="detailClose" class="close-btn detail-close" aria-label="Close">×</button><div id="detailContent"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
