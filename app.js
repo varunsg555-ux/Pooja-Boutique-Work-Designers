@@ -5,12 +5,13 @@ import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, q
 import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyBlbShyz4ikgWhSDcvgRQoGYzbIJAhfP8Q",
+  authDomain: "pooja-boutique-designers.firebaseapp.com",
+  projectId: "pooja-boutique-designers",
+  storageBucket: "pooja-boutique-designers.firebasestorage.app",
+  messagingSenderId: "638606939299",
+  appId: "1:638606939299:web:160f6a20e9f0d48f0d5b16",
+  measurementId: "G-TY32G92ZLV"
 };
 const configured = !firebaseConfig.apiKey.startsWith("PASTE_");
 let db, auth, storage;
